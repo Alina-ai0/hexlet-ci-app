@@ -68,6 +68,6 @@ jobs:
       - name: Wait until ready
         run: curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8000/
       - name: Check response
-        run: test "$(curl -fsS http://127.0.0.1:8000/)" = "ready"
+        run: test "$(curl -fsS http://127.0.0.1:8000/)" = "wrong"
       - name: Stop server
         cancel: server
