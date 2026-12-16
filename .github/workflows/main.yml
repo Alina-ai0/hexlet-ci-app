@@ -61,7 +61,11 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        os: [ubuntu-24.04, ubuntu-26.04]
+        include:
+          - os: ubuntu-24.04
+            label: baseline
+          - os: ubuntu-26.04
+            label: current
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -69,7 +73,7 @@ jobs:
         uses: jdx/mise-action@v5.2.9
       - name: Setup
         run: mise run setup
-      - name: Test
+      - name: Test (${{ matrix.label }})
         run: mise run test
       - name: Save test report
         if: ${{ !cancelled() }}
