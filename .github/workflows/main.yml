@@ -54,3 +54,20 @@ jobs:
         run: mise run lint
       - name: Wait for tests
         wait: tests
+  server-demo:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Install tools
+        uses: jdx/mise-action@v5.2.9
+      - name: Start server
+        id: server
+        run: exec mise run serve-demo
+        background: true
+      - name: Wait until ready
+        run: curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8000/
+      - name: Check response
+        run: test "$(curl -fsS http://127.0.0.1:8000/)" = "ready"
+      - name: Stop server
+        cancel: server
