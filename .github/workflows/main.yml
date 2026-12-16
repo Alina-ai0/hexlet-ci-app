@@ -28,6 +28,8 @@ jobs:
         uses: jdx/mise-action@v5.2.9
       - name: Setup
         run: mise run setup
+      - name: Fail on purpose
+        run: exit 1
       - name: Test
         run: mise run test
   verify:
