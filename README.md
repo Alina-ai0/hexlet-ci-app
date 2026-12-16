@@ -1,5 +1,7 @@
 # Example app for CI Hexlet course
 
+Path filter experiment
+
 Starting boilerplate of [Strapi](https://strapi.io/) application
 
 ## Зачем это нужно
