@@ -11,6 +11,9 @@ permissions:
   contents: read
 env:
   CHECK_LABEL: training
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   inspect:
     runs-on: ubuntu-26.04
